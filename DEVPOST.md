@@ -118,7 +118,8 @@ Extra shots if the form allows more: `files/oneai-board-full.png` (whole page) a
 | Demo dashboard | `demo/oneai-dashboard-demo.html` in the repo (seed data, opens with no setup) |
 | CREAO agent | https://agent.creao.ai/share/754261b437da072d9a5fd144ffd56912 |
 | Agent ID | `893e4d53-fcf1-4d65-a1b0-04322137aa35` |
-| Figma design | https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-Opportunity-Board?p=f&t=U6dMxqOOT0a012Z1-0 |
+| Figma design | https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-%E2%80%94-Board?p=f&t=U6dMxqOOT0a012Z1-0 |
+| Figma design image | `files/oneai-figma-board.png` — upload if the Figma link asks judges to sign in |
 | Design spec + tokens | `design/UI-SPEC.md`, `design/figma-tokens.json` in the repo |
 | Video | *(paste your recording URL here)* |
 
@@ -130,7 +131,8 @@ Check these four when you submit, and say why in one line each — judges read a
 - **Microsoft — Built for the Real World.** It ran on a real 26k-message inbox and surfaced a real NVIDIA application that needed follow-up. A student could use it tomorrow morning.
 - **Cal Hacks — Best People-First Social Impact.** Attention is the resource being spent. The dashboard is finite, ranked, and declares what it hid, instead of infinite and engineered to keep you scrolling.
 - **MLH — Commit Fellowship.** A tool every student needs, built by two people running an agent stack.
-- **Figma — Best Figma Workflow Hack** and **Figma Most Creative.** The UI was designed in Figma Make from a written component-and-copy spec, and the design ships as tokens (`design/figma-tokens.json`) that the CSS consumes directly. That's a workflow, not a screenshot: one token file drives both the design and the code.
+- **Figma — Best Figma Workflow Hack** and **Figma Most Creative.** The design was built in Figma Make from a written component-and-copy spec (`design/UI-SPEC.md`), and the palette, type scale, radii and spacing ship as tokens (`design/figma-tokens.json`) that the shipped CSS consumes directly. One token file drives the design and the code.
+  The Figma file is a design exploration: its items are sample content showing the layout, not the live ranking. The shipped board is `demo/oneai-dashboard-demo.html`, and the two are meant to be read together — Figma for the visual language, the HTML for the real data.
 
 ---
 
