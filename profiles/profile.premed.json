@@ -1,0 +1,58 @@
+{
+  "id": "premed",
+  "name": "Maya",
+  "school": "UIUC",
+  "degree_level": "sophomore",
+  "majors": [
+    "Molecular & Cellular Biology"
+  ],
+  "about": "Sophomore pre-med. Wants clinical hours, lab research, scholarships, and volunteering. Does not want coding bootcamps, hackathons, or startup recruiting.",
+  "positive_keywords": {
+    "research": 1.1,
+    "research assistant": 1.2,
+    "urop": 1.1,
+    "lab": 1.0,
+    "clinical": 1.3,
+    "hospital": 1.2,
+    "volunteer": 1.0,
+    "shadowing": 1.3,
+    "scholarship": 1.1,
+    "pre-med": 1.3,
+    "premed": 1.3,
+    "mcat": 1.0,
+    "biology": 0.8,
+    "public health": 1.0,
+    "internship": 0.8,
+    "fellowship": 0.9,
+    "mentorship": 0.7,
+    "info session": 0.7,
+    "illinois": 0.3
+  },
+  "negative_keywords": {
+    "hackathon": 1.6,
+    "hack": 1.2,
+    "software engineering": 1.5,
+    "coding": 1.4,
+    "bootcamp": 1.5,
+    "crypto": 1.5,
+    "web3": 1.5,
+    "sales development representative": 1.5,
+    "commission only": 1.6,
+    "phd students only": 1.5,
+    "graduate students only": 1.5,
+    "unpaid": 0.9,
+    "api": 1.1,
+    "sdk": 1.1,
+    "developer": 1.0,
+    "machine learning": 0.8,
+    "serverless": 1.0,
+    "database": 1.0
+  },
+  "blocked_keywords": {
+    "airdrop": 1.5,
+    "crypto": 1.5,
+    "nft": 1.5,
+    "gambling": 1.5,
+    "casino": 1.5
+  }
+}
