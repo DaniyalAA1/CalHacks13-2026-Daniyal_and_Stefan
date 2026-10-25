@@ -121,6 +121,7 @@ def main() -> int:
     html = (tpl
             .replace("__STYLES__", css)
             .replace("__DATE__", today.isoformat())
+            .replace("__TODAY__", today.isoformat())
             .replace("__EVENTS__", json.dumps(sorted(EVENT_CATS)))
             .replace("__OPPS__", json.dumps(sorted(OPP_CATS)))
             .replace("__DATA__", json.dumps({"personas": personas, "sources": sources},
