@@ -51,6 +51,8 @@ Gather (CREAO connectors, read-only)
 
 The engine is Python (`oneai_rank.py`), deliberately deterministic so the same inputs always produce the same ranking and every score is explainable. `ingest_gmail.py` classifies raw Gmail into the item schema — category, audience, deadline, event date, sender trust — including weekday and relative-date parsing ("tonight", "tomorrow") and stripping the zero-width padding marketing mail uses to defeat filters. The dashboard is a single self-contained HTML page (`build_dashboard.py` + template + stylesheet), no framework, keyboard-driven.
 
+The interface is a single self-contained page, no framework. Its palette, type scale, radii and spacing are defined once as W3C design tokens in `design/figma-tokens.json`, consumed both by the Figma design and by the CSS variables at the top of `dashboard/styles.css` — so the design file and the shipped UI can't drift apart.
+
 The **CREAO agent** is what makes it a product rather than a script: it takes a plain-language description of the person, generates their profile, resolves and runs the bundled engine, and returns the dashboard as its output artifact.
 
 **Agent ID:** `893e4d53-fcf1-4d65-a1b0-04322137aa35`
@@ -110,6 +112,8 @@ If the form requires individually added tags, add them one at a time in this ord
 | Demo dashboard | `demo/oneai-dashboard-demo.html` in the repo (seed data, opens with no setup) |
 | CREAO agent | https://agent.creao.ai/share/754261b437da072d9a5fd144ffd56912 |
 | Agent ID | `893e4d53-fcf1-4d65-a1b0-04322137aa35` |
+| Figma design | https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-Opportunity-Board?p=f&t=U6dMxqOOT0a012Z1-0 |
+| Design spec + tokens | `design/UI-SPEC.md`, `design/figma-tokens.json` in the repo |
 | Video | *(paste your recording URL here)* |
 
 ## Prize categories to select
@@ -120,6 +124,7 @@ Check these four when you submit, and say why in one line each — judges read a
 - **Microsoft — Built for the Real World.** It ran on a real 26k-message inbox and surfaced a real NVIDIA application that needed follow-up. A student could use it tomorrow morning.
 - **Cal Hacks — Best People-First Social Impact.** Attention is the resource being spent. The dashboard is finite, ranked, and declares what it hid, instead of infinite and engineered to keep you scrolling.
 - **MLH — Commit Fellowship.** A tool every student needs, built by two people running an agent stack.
+- **Figma — Best Figma Workflow Hack** and **Figma Most Creative.** The UI was designed in Figma Make from a written component-and-copy spec, and the design ships as tokens (`design/figma-tokens.json`) that the CSS consumes directly. That's a workflow, not a screenshot: one token file drives both the design and the code.
 
 ---
 
