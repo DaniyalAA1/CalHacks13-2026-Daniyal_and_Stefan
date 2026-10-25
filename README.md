@@ -14,7 +14,7 @@ OneAI reads all of it, throws away what you can't act on, merges the same event 
 | **CREAO agent ID** | `893e4d53-fcf1-4d65-a1b0-04322137aa35` |
 | **Agent run share link** | https://agent.creao.ai/share/754261b437da072d9a5fd144ffd56912 |
 | **Repository** | https://github.com/DaniyalAA1/CalHacks13-2026-Daniyal_and_Stefan |
-| **Live dashboard** | `oneai-dashboard.html` (in repo `/dashboard` and in the run artifacts) |
+| **Demo dashboard** | `demo/oneai-dashboard-demo.html` — a seed-data render you can open without anyone's inbox |
 
 ## The problem, measured
 
@@ -104,13 +104,36 @@ This is a product decision, not a limitation. An assistant with write access to 
 
 **Locally:**
 ```bash
-python3 ingest_gmail.py --in raw-gmail.json --out items_gmail.json
-python3 oneai_rank.py --items items_gmail.json --profile profile.json --format md
-python3 build_dashboard.py --items items_gmail.json seed.json \
-  --profiles profile.example.json profile.premed.json profile.founder.json \
-  --template oneai-dashboard-template.html --css oneai-dashboard-styles.css \
-  --out oneai-dashboard.html
-python3 tests_oneai.py     # 21 tests, all passing
+./run.sh                        # tests, ranks the fixture inbox, builds the dashboard
+./run.sh fixtures/items.json    # or point it at your own items
+```
+`run.sh` runs the 21-test suite, ranks the items, writes `brief.md`, then composes
+`oneai-dashboard.html`. Individual steps:
+
+```bash
+cd engine && python3 tests_oneai.py                       # 21 tests
+python3 engine/oneai_rank.py --items fixtures/demo_items.json \
+  --profile profiles/profile.example.json --format md
+python3 dashboard/build_dashboard.py --items fixtures/demo_items.json \
+  --profiles profiles/profile.example.json profiles/profile.premed.json profiles/profile.founder.json \
+  --template dashboard/template.html --css dashboard/styles.css --out oneai-dashboard.html
+```
+
+## Repository layout
+
+```
+engine/
+  oneai_rank.py        hard filters -> duplicate merge -> 6-signal score -> brief
+  ingest_gmail.py      Gmail -> items (category, audience, dates, sender trust)
+  tests_oneai.py       21 tests: filters, merge semantics, whole-word matching
+dashboard/
+  build_dashboard.py   composes one page from real engine output, one brief per persona
+  template.html        platform rail, ranked feed, context column, keyboard nav
+  styles.css           editorial dark theme, one accent, tabular numerals
+profiles/              CS+Phil freshman · pre-med sophomore · founder
+fixtures/              21-item seed inbox + seed rows for unconnected platforms
+demo/                  rendered seed dashboard (no personal inbox content)
+run.sh                 reproduce everything in one command
 ```
 
 ## Tracks submitted
