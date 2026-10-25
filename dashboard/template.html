@@ -12,10 +12,10 @@
   <div class="wrap hrow">
     <div class="mark">1</div>
     <b>OneAI</b>
-    <span class="hnote">your inbox is read-only · this board is yours</span>
+    <span class="hnote">your inbox stays read-only · this board is yours</span>
     <div class="hright">
       <div class="search"><input id="q" placeholder="Search" autocomplete="off" spellcheck="false"></div>
-      <button class="ghost" id="reset" title="Clear everything you marked">Reset</button>
+      <button class="ghost" id="reset" title="Clear everything you marked">Reset board</button>
     </div>
   </div>
 </header>
@@ -30,7 +30,7 @@
   <div class="srcs" id="srcs"></div>
 
   <section class="next" id="nextwrap">
-    <h2>Do these next</h2>
+    <h2>Three things for today</h2>
     <div class="moves" id="moves"></div>
   </section>
 
@@ -87,18 +87,18 @@ function days(iso){
   return Math.round((new Date(iso + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 86400000);
 }
 function verb(it){
-  if(it.category === "application_update") return ["TRACK", "track"];
+  if(it.category === "application_update") return ["Track", "track"];
   if(EVENTS.includes(it.category)) return ["RSVP", "rsvp"];
-  if(it.category === "job_alert") return ["OPEN", "open"];
-  if(it.deadline) return ["APPLY NOW", ""];
-  return ["OPEN", "open"];
+  if(it.category === "job_alert") return ["Open", "open"];
+  if(it.deadline) return ["Apply now", ""];
+  return ["Open", "open"];
 }
 function cta(it){
   if(!it.url) return ["no link in source", "nolink"];
   if(it.category === "application_update") return ["Open email →", ""];
-  if(EVENTS.includes(it.category)) return ["Event page →", ""];
+  if(EVENTS.includes(it.category)) return ["Open event →", ""];
   if(it.url.includes("mail.google")) return ["Open email →", ""];
-  return ["Apply →", ""];
+  return ["Open posting →", ""];
 }
 function when(it){
   const dd = days(it.deadline), de = days(it.event_date);
@@ -205,7 +205,7 @@ function render(){
   const moves = all.slice(0, 3);
   $("#moves").innerHTML = moves.length
     ? moves.map(m => moveCard(m.i)).join("")
-    : `<div class="empty">Nothing left to do — everything above is handled or hidden.</div>`;
+    : `<div class="empty">That’s the list. Nothing else needs you today.</div>`;
 
   let list;
   if(tab === "done")       list = b2.surfaced.filter(i => has("done", i.id)).map(i => ({ i, kind: "row" }));
@@ -213,7 +213,7 @@ function render(){
   else                      list = select(tab, pool());
   $("#rows").innerHTML = list.length
     ? list.map(x => row(x.i, x.kind)).join("")
-    : `<div class="empty">${tab === "done" ? "Nothing marked done yet — hit Done on a card and it lands here." : tab === "hidden" ? "Nothing hidden. “Not for me” keeps an item out of the way and remembers the choice." : "Nothing here for this filter."}</div>`;
+    : `<div class="empty">${tab === "done" ? "Nothing handled yet. Hit Done on a card and it lands here." : tab === "hidden" ? "Nothing set aside. “Not for me” keeps an item out of the way and remembers the choice." : "Nothing here for this filter."}</div>`;
 
   const dc = DATA.personas[0].brief;
   $("#prov").innerHTML =
