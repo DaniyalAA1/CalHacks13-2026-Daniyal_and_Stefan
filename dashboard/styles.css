@@ -130,6 +130,7 @@ header{
   white-space:nowrap;transition:background .15s
 }
 .go:hover{background:#a04a28}
+.acts .go.nolink{color:var(--ink-3);border-color:var(--line);background:none;border-style:dashed}
 .go.nolink{
   background:none;border:1px dashed var(--line);color:var(--ink-3);font-weight:400;cursor:default
 }
@@ -149,7 +150,7 @@ header{
 /* ---------- rows ---------- */
 .rows{padding-top:4px}
 .row{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;
+  display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:20px;align-items:start;
   padding:18px 2px;border-bottom:1px solid var(--line-soft)
 }
 .row.done{opacity:.45}
@@ -158,7 +159,13 @@ header{
 .row .m{font-size:12.5px;color:var(--ink-3);margin-top:5px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .sum{margin:7px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.6;
      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:104px}
+.acts{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.acts .go{
+  justify-content:center;padding:7px 12px;font-size:12.5px;
+  background:none;color:var(--accent);border:1px solid var(--accent-line);font-weight:550
+}
+.acts .go:hover{background:var(--accent-soft)}
+.acts .mini{text-align:center}
 .mini{
   background:none;border:1px solid var(--line);color:var(--ink-3);border-radius:999px;
   padding:4px 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:.15s
