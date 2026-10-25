@@ -156,6 +156,7 @@ body{
   font-size:10.5px;text-transform:lowercase;letter-spacing:.01em;background:var(--surface);
 }
 .chip.act{color:var(--acc);border-color:var(--acc-dim);background:rgba(182,240,156,.07);text-transform:none}
+.chip.seed{color:var(--warn);border-color:#4a3a17;background:rgba(251,191,36,.07);text-transform:none}
 .chip.urgent{color:var(--warn);border-color:#4a3a17;background:rgba(251,191,36,.07);text-transform:none}
 .org{color:var(--muted)}
 .rowsum{
