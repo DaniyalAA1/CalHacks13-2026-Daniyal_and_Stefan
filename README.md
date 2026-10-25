@@ -1,7 +1,7 @@
 
 # OneAI
 
-**Your whole information life on one screen — read-only, and ranked for you specifically.**
+**Your whole information life on one screen — ranked for you, with the next three moves and the link to make them.**
 
 Students don't have an information problem anymore. They have a *relevance* problem. Internships, tech talks, info sessions, corporate events, hackathons, research openings and recruiting mail arrive across Gmail, Slack, Outlook, Discord, LinkedIn, Handshake and GitHub — and every one of those platforms is designed to make you check it, not to tell you whether it matters to *you*.
 
@@ -32,7 +32,19 @@ That's 114 things to open and judge, to find 20 worth reading. OneAI does the ju
 1. **Reads every platform** — Gmail, GitHub, Slack and Outlook through CREAO connectors; Discord, LinkedIn, Handshake and internship sites through the same item schema.
 2. **Filters before it scores** — you cannot be shown a PhD-only role, an expired deadline, or a commission-only sales job no matter how fresh or keyword-rich it is.
 3. **Merges duplicates across platforms** — one event mentioned in Discord and Slack becomes one row, with a trust boost for the confirmation.
-4. **Ranks against a profile of one person** — six weighted signals, and a plain-language reason line for every single decision, including the ones it suppressed.
+4. **Ranks against a profile of one person** — six weighted signals, and a plain-language reason line for every decision, including the ones it suppressed.
+5. **Tells you the next three moves** — the top of the board is not a list, it's an instruction: `APPLY NOW · Databricks SWE Intern 2027 · 14d to apply · Apply →`, with the real posting link on the button. A Discord ping that a role opened becomes a click.
+
+### The board is yours, the inbox is not
+
+Read-only applies to your mail, not to your attention. On the board you can:
+
+- **Done** — the item leaves the queue and lands in Handled, with Undo
+- **Save** — pins to the top of the queue and adds weight (it's the strongest signal you can give without writing a rule)
+- **Not for me** — removes it and remembers the decision on this browser
+- **j / k / enter / x / s** — move, open the posting, mark done, save, without touching the mouse
+
+Choices persist in `localStorage`. OneAI still never sends, replies, archives, labels, or edits anything in Gmail, Slack, Outlook or GitHub — there is no write path to those platforms in the code.
 
 ## Why this is an AI-first product (CREAO track)
 
@@ -88,7 +100,9 @@ Same data. Same engine. Same day. **20 items surfaced for one, 3 for the other.*
 
 ## Read-only by design
 
-OneAI has no send, reply, archive, delete, or label-modify capability, and the agent's procedure forbids those calls explicitly. The header of every dashboard says so.
+OneAI has no send, reply, archive, delete, or label-modify capability, and the agent's procedure forbids those calls explicitly.
+
+The distinction matters: the **inbox connection** is read-only, so nothing you do on the board can touch a real message, and nothing the agent does can act on your behalf inside someone else's system. The **board itself** is fully interactive — that's where you spend the ten seconds deciding what to do, and the decision is yours, not the agent's.
 
 This is a product decision, not a limitation. An assistant with write access to your inbox is a liability you have to supervise; an assistant that reads everything and decides what deserves your attention is one you can leave running. The hardest part of information overload is judgment, and judgment is what we automated — not errands.
 
@@ -96,7 +110,8 @@ This is a product decision, not a limitation. An assistant with write access to 
 
 - **Gmail and GitHub are live** in the recorded run (100 and 1 items). **Slack and Outlook are not yet authorized** in that workspace, so their rows come from labelled seed fixtures. Every seed row and the dashboard footer say `seed` — nothing is presented as a live message.
 - Classification is deterministic and rule-based today. It handles the traffic we tested well; a resume-shaped PDF or a screenshot-only flyer would need the vision pass we haven't built.
-- The profile is keywords, not a learned preference model. Thumbs-up/down feedback on rows is designed but not wired.
+- The profile is keywords, not a learned preference model. Done / Save / Not-for-me stay in the browser and re-rank the view, but they don't yet rewrite the stored profile weights across devices.
+- Action links are only as good as the source. Gmail rows deep-link to the thread; Discord, Slack and Outlook rows use whatever URL the message carried, and say `no link in source` when it carried none.
 
 ## Running it
 
