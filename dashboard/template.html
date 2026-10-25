@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneAI — everything you'd otherwise check</title>
+<style>__STYLES__</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">1</div><b>OneAI</b>
+    <span>one dashboard for every platform</span>
+  </div>
+  <div class="ro"><i></i>read-only · never sends or changes anything</div>
+  <div class="search">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" placeholder="Search everything" autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
+<div class="subbar">
+  <span class="lbl">Tuned for</span>
+  <div class="seg" id="personas"></div>
+  <div class="whoami" id="whoami"></div>
+</div>
+
+<div class="app">
+  <aside class="rail">
+    <h4>Platforms</h4>
+    <div class="slist" id="sources"></div>
+    <h4>Keys</h4>
+    <div class="legend">
+      <kbd>j</kbd> <kbd>k</kbd> move · <kbd>enter</kbd> expand<br>
+      <kbd>1</kbd>–<kbd>6</kbd> tabs · <kbd>/</kbd> search · <kbd>esc</kbd> clear
+    </div>
+  </aside>
+
+  <section class="feed">
+    <div class="tabbar" id="tabs">
+      <button class="tb on" data-tab="today">Today<span class="c" data-c="today"></span></button>
+      <button class="tb" data-tab="opps">Opportunities<span class="c" data-c="opps"></span></button>
+      <button class="tb" data-tab="events">Events<span class="c" data-c="events"></span></button>
+      <button class="tb" data-tab="apps">Applications<span class="c" data-c="apps"></span></button>
+      <button class="tb" data-tab="noise">Below the bar<span class="c" data-c="noise"></span></button>
+      <button class="tb" data-tab="supp">Suppressed<span class="c" data-c="supp"></span></button>
+    </div>
+    <p class="feedhint" id="hint"></p>
+    <div class="rowlist" id="list"></div>
+  </section>
+
+  <aside class="context">
+    <div class="panel">
+      <div class="big" id="bigN">—</div>
+      <p>items you did not have to open, read and judge yourself</p>
+      <div class="kw" id="pos"></div>
+      <div class="kw neg" id="neg"></div>
+      <div class="kw blk" id="blk"></div>
+    </div>
+    <div class="panel">
+      <h4>Run</h4>
+      <div class="kv"><span>scanned</span><b id="sRaw">—</b></div>
+      <div class="kv"><span>surfaced</span><b id="sSurf">—</b></div>
+      <div class="kv"><span>duplicates merged</span><b id="sDup">—</b></div>
+      <div class="kv"><span>filtered out</span><b id="sSupp">—</b></div>
+      <div class="kv"><span>below the bar</span><b id="sNoise">—</b></div>
+    </div>
+    <div class="panel">
+      <h4>Why you didn't see something</h4>
+      <p id="hiddenNote"></p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  Generated __DATE__ by <code>oneai_rank.py</code>. Every score and reason line comes from a real engine run.
+  Platforms marked <span style="color:var(--warn)">seed</span> are placeholders until that connector is authorized;
+  Gmail is live from the connected account.
+</footer>
+
+<script>
+const DATA = __DATA__;
+const EVENTS = __EVENTS__, OPPS = __OPPS__;
+
+let persona = DATA.personas[0].id, tab = "today", srcFilter = "all", query = "", cursor = -1;
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s)
+  .replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function P(){ return DATA.personas.find(p=>p.id===persona); }
+function brief(){ return P().brief; }
+
+function tabItems(){
+  const b = brief();
+  if(tab==="today") return b.surfaced;
+  if(tab==="noise") return b.noise;
+  if(tab==="supp") return b.suppressed;
+  if(tab==="apps") return b.surfaced.filter(i=>i.category==="application_update");
+  if(tab==="events") return b.surfaced.filter(i=>EVENTS.includes(i.category));
+  return b.surfaced.filter(i=>OPPS.includes(i.category));
+}
+function counts(){
+  const b = brief();
+  return {
+    today: b.surfaced.length,
+    opps: b.surfaced.filter(i=>OPPS.includes(i.category)).length,
+    events: b.surfaced.filter(i=>EVENTS.includes(i.category)).length,
+    apps: b.surfaced.filter(i=>i.category==="application_update").length,
+    noise: b.noise.length,
+    supp: b.suppressed.length
+  };
+}
+const HINTS = {
+  today: "Ranked for this person, highest first. Every row explains itself.",
+  opps: "Roles, research, fellowships and scholarships that survived the filters.",
+  events: "Things happening at a specific time — the ones with a date attached.",
+  apps: "Status changes on things you already applied to, not new leads.",
+  noise: "Arrived, but scored below your bar. Kept here so nothing is silently deleted.",
+  supp: "Filtered before scoring. Shadow score shows how high it would have ranked."
+};
+
+function scoreClass(s, kind){
+  if(kind==="supp") return "bad";
+  if(s>=70) return "";
+  if(s>=55) return "mid";
+  return "low";
+}
+
+function row(it, i, kind){
+  const reasons = (it.reasons||[]).map(r=>{
+    const [head, ...rest] = r.split(": ");
+    return `<li><b>${esc(head)}</b>${rest.length?": "+esc(rest.join(": ")):""}</li>`;
+  }).join("");
+  const srcs = (it.sources||[it.source]).map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+  const act = it.action
+    ? `<span class="chip act${/today|now|\d+\s*d left|closes/i.test(it.action)?" urgent":""}">${esc(it.action)}</span>`
+    : "";
+  const extra = kind==="supp"
+    ? `<div class="shadow">would have scored <b>${it.score}</b> · <span class="rule">${esc(it.rule)}</span> ${esc(it.reason)}</div>`
+    : "";
+  const why = reasons
+    ? `<details><summary>${kind==="surfaced"?"scoring":kind==="supp"?"why suppressed":"why below the bar"}</summary><ul class="why">${reasons}</ul></details>`
+    : "";
+  return `<article class="row ${kind==="surfaced"?"":kind==="supp"?"supp":""}" data-i="${i}">
+    <div class="score ${scoreClass(it.score, kind)}">${it.score}</div>
+    <div>
+      <h3>${esc(it.title)}</h3>
+      <div class="rowmeta">${srcs}<span class="org">${esc(it.org||"")}</span>${act}</div>
+      ${it.summary?`<p class="rowsum">${esc(it.summary)}</p>`:""}
+      ${extra}${why}
+    </div>
+  </article>`;
+}
+
+function renderSources(){
+  $("#sources").innerHTML = DATA.sources.map(s=>{
+    const n = s.count || 0;
+    const st = n===0 ? "none" : (s.status==="live" ? "live" : "seed");
+    return `<div class="sitem ${srcFilter===s.id?"on":""} ${n?"":"off"}" data-src="${s.id}">
+      <span class="sdot ${st}"></span>
+      <span class="nm">${esc(s.label)}</span>
+      <span class="ct">${n||"—"}</span></div>`;
+  }).join("");
+  $$(".sitem").forEach(el=>el.onclick=()=>{
+    if(el.classList.contains("off")) return;
+    srcFilter = srcFilter===el.dataset.src ? "all" : el.dataset.src;
+    cursor = -1; render();
+  });
+}
+
+function render(){
+  const p = P(), b = p.brief;
+  $("#whoami").innerHTML = `<b>${esc(p.name)}</b> · ${esc(p.degree)} · ${esc(p.majors)} — same ${b.stats.raw_items} items, ranked for this person`;
+  $("#pos").innerHTML = p.positives.slice(0,9).map(k=>`<span>${esc(k)}</span>`).join("");
+  $("#neg").innerHTML = p.negatives.slice(0,7).map(k=>`<span>${esc(k)}</span>`).join("");
+  $("#blk").innerHTML = p.blocks.slice(0,6).map(k=>`<span>${esc(k)}</span>`).join("");
+  $("#bigN").textContent = b.stats.suppressed + b.stats.noise;
+  $("#sRaw").textContent = b.stats.raw_items;
+  $("#sSurf").textContent = b.stats.surfaced;
+  $("#sDup").textContent = b.stats.duplicates_merged;
+  $("#sSupp").textContent = b.stats.suppressed;
+  $("#sNoise").textContent = b.stats.noise;
+  $("#hint").textContent = HINTS[tab];
+
+  const top = b.suppressed.slice().sort((a,c)=>c.score-a.score)[0];
+  $("#hiddenNote").innerHTML = top
+    ? `<b style="color:var(--text)">${esc(top.title)}</b> scored <b style="color:var(--warn)">${top.score}</b> — higher than rows you did see — and was cut on <span class="rule">${esc(top.rule)}</span> before ranking. Filters run first, so junk can never win on freshness alone.`
+    : "Nothing was hard-filtered in this batch.";
+
+  const c = counts();
+  $$("[data-c]").forEach(el=>el.textContent = c[el.dataset.c]);
+
+  let list = tabItems();
+  const kind = tab==="supp"?"supp":tab==="noise"?"noise":"surfaced";
+  if(srcFilter!=="all") list = list.filter(i=>(i.sources||[i.source]).includes(srcFilter));
+  if(query) list = list.filter(i=>((i.title||"")+" "+(i.org||"")+" "+(i.summary||"")).toLowerCase().includes(query));
+
+  $("#list").innerHTML = list.length
+    ? list.map((it,i)=>row(it,i,kind)).join("")
+    : `<div class="empty">Nothing in this view${srcFilter!=="all"?` for ${esc(srcFilter)}`:""}${query?` matching “${esc(query)}”`:""}.</div>`;
+
+  renderSources();
+  cursor = -1;
+}
+
+/* ---------- interactions ---------- */
+$("#personas").innerHTML = DATA.personas.map((p,i)=>
+  `<button class="${i===0?"on":""}" data-p="${p.id}">
+     <span class="av">${esc(p.name[0])}</span>${esc(p.name)}</button>`).join("");
+$$("#personas button").forEach(b=>b.onclick=()=>{
+  $$("#personas button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); persona=b.dataset.p; render();
+});
+$$(".tb").forEach(b=>b.onclick=()=>{
+  $$(".tb").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); tab=b.dataset.tab; render();
+});
+$("#q").oninput = e => { query=e.target.value.toLowerCase().trim(); render(); };
+
+const TABS = ["today","opps","events","apps","noise","supp"];
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName === "INPUT"){
+    if(e.key === "Escape"){ e.target.value=""; query=""; e.target.blur(); render(); }
+    return;
+  }
+  if(e.key === "/"){ e.preventDefault(); $("#q").focus(); return; }
+  if(e.key === "j" || e.key === "k"){
+    const rows = $$(".row");
+    if(!rows.length) return;
+    cursor = Math.max(0, Math.min(rows.length-1, cursor + (e.key==="j"?1:-1)));
+    rows.forEach(r=>r.classList.remove("focus"));
+    rows[cursor].classList.add("focus");
+    rows[cursor].scrollIntoView({block:"center", behavior:"smooth"});
+    return;
+  }
+  if(e.key === "Enter" && cursor >= 0){
+    const d = $$(".row")[cursor] && $$(".row")[cursor].querySelector("details");
+    if(d) d.open = !d.open;
+    return;
+  }
+  const n = parseInt(e.key,10);
+  if(n >= 1 && n <= TABS.length){
+    tab = TABS[n-1];
+    $$(".tb").forEach(x=>x.classList.toggle("on", x.dataset.tab===tab));
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
