@@ -104,6 +104,12 @@ python, javascript, html5, css3, json, git, github, gmail api, github api, creao
 
 If the form requires individually added tags, add them one at a time in this order of importance: `Python`, `JavaScript`, `HTML5`, `CSS3`, `Gmail API`, `GitHub API`, `CREAO`, `AI Agents`.
 
+## Project image
+
+Upload `files/oneai-board.png` (2880×1960) as the gallery image. It is a real render of the board — three action cards, the ranked list, the platform rail — captured from the shipped HTML with desktop Chrome at 2× scale, not a mockup.
+
+Extra shots if the form allows more: `files/oneai-board-full.png` (whole page) and `files/oneai-board-mobile.png` (390px).
+
 ## "Try it out" links
 
 | Field | Value |
