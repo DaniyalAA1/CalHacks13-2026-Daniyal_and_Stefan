@@ -214,6 +214,11 @@ def to_item(msg: dict, today: date, idx: int) -> dict:
     tags = [t for needle, t in FLAG_TAGS.items() if needle in text.lower()]
     tags.append(cat)
 
+    # A row is only actionable if it links somewhere. Gmail exposes the thread id,
+    # so every mail-backed item gets a real deep link to the message itself.
+    thread = msg.get("threadId") or msg.get("id")
+    url = f"https://mail.google.com/mail/u/0/#all/{thread}" if thread else ""
+
     return {
         "id": f"gm-{msg.get('id', idx)}",
         "source": "gmail",
@@ -221,7 +226,7 @@ def to_item(msg: dict, today: date, idx: int) -> dict:
         "title": subject[:180],
         "org": sender_name(sender)[:80],
         "summary": snippet[:600],
-        "url": "",
+        "url": url,
         "category": cat,
         "audience": audience_from(text),
         "deadline": deadline.isoformat() if deadline else None,
