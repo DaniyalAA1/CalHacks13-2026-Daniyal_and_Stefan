@@ -1,270 +1,406 @@
 {
-  "note": "Seed inbox used for demo runs when a live connector returns nothing. Dates are relative to 2026-10-25 (Cal Hacks weekend).",
-  "items": [
-    {
-      "id": "gm-stripe-2027",
-      "source": "gmail",
-      "thread": "inbox/Stripe University Recruiting",
-      "title": "Stripe Summer 2027 Software Engineering Internship — freshman applications now open",
-      "org": "Stripe",
-      "summary": "Applications for the Summer 2027 software engineering internship are open. Freshman and sophomore applicants are explicitly encouraged; no prior internship experience required. Rolling review, apply by November 15.",
-      "url": "https://stripe.com/jobs/university",
-      "category": "internship",
-      "audience": ["freshman", "sophomore", "undergrad"],
-      "deadline": "2026-11-15",
-      "posted_at": "2026-10-24",
-      "tags": ["internship", "swe", "freshman-friendly", "paid"]
-    },
-    {
-      "id": "ol-janestreet-talk",
-      "source": "outlook",
-      "channel": "Siebel Center Events",
-      "title": "Siebel Corporate Event: Jane Street Tech Talk — 'What we actually do all day'",
-      "org": "Jane Street",
-      "summary": "Jane Street engineers walk through a real trading-systems problem, then hold open Q&A with recruiters. Siebel Center 1404, Wednesday 6pm. Food provided.",
-      "url": "https://siebel.illinois.edu/events",
-      "category": "tech_talk",
-      "audience": ["any"],
-      "event_date": "2026-10-28",
-      "posted_at": "2026-10-23",
-      "tags": ["tech-talk", "recruiting", "siebel"]
-    },
-    {
-      "id": "dc-acm-sig-ai",
-      "source": "discord",
-      "channel": "#acm-sig-ai",
-      "title": "ACM SIG AI — Transformers from Scratch, week 3",
-      "org": "ACM @ UIUC",
-      "summary": "We build a small transformer from scratch in PyTorch. Beginners welcome, laptops required. Siebel 0216, Thursday 7pm.",
-      "category": "club_meeting",
-      "audience": ["any"],
-      "event_date": "2026-10-29",
-      "posted_at": "2026-10-22",
-      "tags": ["acm", "machine-learning", "ai", "club"]
-    },
-    {
-      "id": "sl-acm-sig-ai",
-      "source": "slack",
-      "channel": "#cs-opportunities",
-      "title": "ACM SIG AI meeting: Transformers from scratch, Thu 10/29 7pm Siebel 0216",
-      "org": "ACM @ UIUC",
-      "summary": "Weekly SIG AI session. This week: building a transformer from scratch. Open to all majors, no ML background required.",
-      "category": "club_meeting",
-      "audience": ["any"],
-      "event_date": "2026-10-29",
-      "posted_at": "2026-10-24",
-      "tags": ["acm", "club", "machine-learning"]
-    },
-    {
-      "id": "gh-hackillinois",
-      "source": "github",
-      "repo": "acm-uiuc/hackillinois-2027",
-      "title": "HackIllinois 2027 — applications close Nov 1",
-      "org": "HackIllinois",
-      "summary": "Issue #142 on the org repo links the applicant portal. Applications for HackIllinois 2027 close November 1; travel reimbursement applications are part of the same form.",
-      "url": "https://github.com/acm-uiuc/hackillinois-2027/issues/142",
-      "category": "hackathon",
-      "audience": ["any"],
-      "deadline": "2026-11-01",
-      "event_date": "2027-02-19",
-      "posted_at": "2026-10-25",
-      "tags": ["hackathon", "hackillinois", "uiuc"]
-    },
-    {
-      "id": "sl-hackillinois",
-      "source": "slack",
-      "channel": "#hackillinois",
-      "title": "HackIllinois 2027 applications close Friday Nov 1",
-      "org": "HackIllinois",
-      "summary": "Reminder that apps shut Friday. Freshmen apply — we reserve spots for first-time hackers.",
-      "category": "hackathon",
-      "audience": ["any"],
-      "deadline": "2026-11-01",
-      "posted_at": "2026-10-25",
-      "tags": ["hackathon", "uiuc"]
-    },
-    {
-      "id": "ol-urop-hci",
-      "source": "outlook",
-      "channel": "UROP Announcements",
-      "title": "UROP: paid undergraduate research assistant — Human-Computer Interaction lab",
-      "org": "UIUC UROP",
-      "summary": "The HCI lab is hiring an undergraduate research assistant for a study on AI-assisted writing tools. Paid stipend, 8-10 hrs/week. Freshmen eligible; apply by November 6.",
-      "category": "research",
-      "audience": ["undergrad", "freshman"],
-      "deadline": "2026-11-06",
-      "posted_at": "2026-10-21",
-      "tags": ["research", "urop", "hci", "paid"]
-    },
-    {
-      "id": "gm-phil-colloquium",
-      "source": "gmail",
-      "thread": "Philosophy-dept-l",
-      "title": "Philosophy Colloquium: The Ethics of Autonomous Agents",
-      "org": "UIUC Philosophy",
-      "summary": "Professor Mara Vance on moral responsibility for autonomous systems. Friday 3pm, English Building 160. Undergraduates welcome; readings circulated in advance.",
-      "category": "tech_talk",
-      "audience": ["any"],
-      "event_date": "2026-10-30",
-      "posted_at": "2026-10-20",
-      "tags": ["philosophy", "ethics", "ai"]
-    },
-    {
-      "id": "ol-grainger-fair",
-      "source": "outlook",
-      "channel": "Grainger Engineering",
-      "title": "Grainger ECS Career Fair — Spring 2027",
-      "org": "Grainger College of Engineering",
-      "summary": "Over 200 companies recruiting for internships and full-time roles. Bring resumes; first-years encouraged to attend for practice.",
-      "category": "career_fair",
-      "audience": ["any"],
-      "event_date": "2027-02-04",
-      "posted_at": "2026-10-18",
-      "tags": ["career-fair", "recruiting", "illinois"]
-    },
-    {
-      "id": "gm-msft-explore",
-      "source": "gmail",
-      "thread": "inbox/Microsoft University Recruiting",
-      "title": "Microsoft Explore Program — freshman and sophomore internship, Summer 2027",
-      "org": "Microsoft",
-      "summary": "The Explore program is designed for first- and second-year students: one rotation in software engineering, one in program management. Mentorship included. Apply by November 20.",
-      "url": "https://careers.microsoft.com/students",
-      "category": "internship",
-      "audience": ["freshman", "sophomore"],
-      "deadline": "2026-11-20",
-      "posted_at": "2026-10-19",
-      "tags": ["internship", "freshman-friendly", "mentorship", "paid"]
-    },
-    {
-      "id": "sl-mlh-mentors",
-      "source": "slack",
-      "channel": "#cs-opportunities",
-      "title": "MLH Local Hack Day — volunteer mentors needed (Sophomore and above)",
-      "org": "Major League Hacking",
-      "summary": "Looking for upperclassmen to mentor first-time hackers at Local Hack Day. Counts toward volunteer hours.",
-      "category": "competition",
-      "audience": ["sophomore", "junior", "senior"],
-      "event_date": "2026-11-14",
-      "posted_at": "2026-10-23",
-      "tags": ["hackathon", "volunteer"]
-    },
-    {
-      "id": "li-phd-theory-reu",
-      "source": "linkedin",
-      "title": "REU: Theory of Computing research position (PhD-track candidates)",
-      "org": "Simons Institute",
-      "summary": "Summer REU in computational complexity. Open to PhD students and PhD-bound seniors with graduate coursework in algorithms.",
-      "category": "research",
-      "audience": ["phd"],
-      "deadline": "2026-11-30",
-      "posted_at": "2026-10-22",
-      "tags": ["research", "reu"]
-    },
-    {
-      "id": "hs-quantum-grad",
-      "source": "handshake",
-      "title": "Quantum Systems Research Intern — Graduate students only",
-      "org": "IonQ",
-      "summary": "Graduate-level internship on trapped-ion control systems. Requires an MS or PhD in physics or EE.",
-      "category": "internship",
-      "audience": ["masters", "phd"],
-      "deadline": "2026-12-15",
-      "posted_at": "2026-10-23",
-      "tags": ["research", "quantum"]
-    },
-    {
-      "id": "gm-treehacks",
-      "source": "gmail",
-      "thread": "inbox/TreeHacks",
-      "title": "TreeHacks 2026 applications are open",
-      "org": "Stanford",
-      "summary": "Apply now for TreeHacks 2026 at Stanford. Travel reimbursements available.",
-      "category": "hackathon",
-      "audience": ["any"],
-      "deadline": "2026-01-10",
-      "event_date": "2026-02-13",
-      "posted_at": "2025-12-01",
-      "tags": ["hackathon"]
-    },
-    {
-      "id": "li-commission-sdr",
-      "source": "linkedin",
-      "title": "Sales Development Representative — immediate start, 100% commission",
-      "org": "NorthPoint Growth",
-      "summary": "Commission-only SDR role. Cold calling 150 dials a day. High earners clear six figures.",
-      "category": "new_grad_role",
-      "audience": ["any"],
-      "posted_at": "2026-10-24",
-      "tags": ["sales"]
-    },
-    {
-      "id": "web-airdrop",
-      "source": "web",
-      "title": "Passive income: crypto airdrop farming in 2026",
-      "org": "CoinSignal Daily",
-      "summary": "How to farm crypto airdrops with 12 wallets. Nft mint calendar included.",
-      "category": "newsletter",
-      "posted_at": "2026-10-24",
-      "tags": ["crypto"]
-    },
-    {
-      "id": "gm-unpaid-ra",
-      "source": "gmail",
-      "thread": "inbox/Research Opportunities",
-      "title": "Unpaid research assistant position — 3+ years experience required",
-      "org": "Independent Lab",
-      "summary": "Unpaid remote research assistant. Requires 3+ years experience in causal inference and publication record.",
-      "category": "research",
-      "audience": ["any"],
-      "deadline": "2026-11-10",
-      "posted_at": "2026-10-23",
-      "tags": ["research"]
-    },
-    {
-      "id": "gm-spotify",
-      "source": "gmail",
-      "thread": "inbox/Spotify",
-      "title": "Your Spotify Premium receipt",
-      "org": "Spotify",
-      "summary": "Your monthly subscription was renewed. $5.99 charged to card ending 4412.",
-      "category": "newsletter",
-      "posted_at": "2026-10-24",
-      "tags": ["receipt"]
-    },
-    {
-      "id": "sl-pizza",
-      "source": "slack",
-      "channel": "#random",
-      "title": "Free pizza in Siebel atrium right now",
-      "org": "CS Student Org",
-      "summary": "Leftover pizza from the corporate event. First come first served.",
-      "category": "social",
-      "posted_at": "2026-10-25",
-      "tags": ["food"]
-    },
-    {
-      "id": "dc-monitor",
-      "source": "discord",
-      "channel": "#marketplace",
-      "title": "Anyone selling a used monitor?",
-      "org": "UIUC CS Discord",
-      "summary": "Looking for a 27 inch 1440p monitor under $150. DM me.",
-      "category": "social",
-      "posted_at": "2026-10-25",
-      "tags": ["marketplace"]
-    },
-    {
-      "id": "gh-oneai-issue",
-      "source": "github",
-      "repo": "team/oneai",
-      "title": "Issue assigned to you: ranking dedupe drops cross-source duplicates",
-      "org": "oneai",
-      "summary": "Cross-source merging misses cases where one source renames the event. Seen with HackIllinois.",
-      "url": "https://github.com/team/oneai/issues/8",
-      "category": "other",
-      "posted_at": "2026-10-25",
-      "tags": ["github-notification"]
-    }
-  ]
+ "note": "Seed inbox used for demo runs when a live connector returns nothing. Dates are relative to 2026-10-25 (Cal Hacks weekend).",
+ "items": [
+  {
+   "id": "dc-databricks-swe-2027",
+   "source": "discord",
+   "channel": "#internships",
+   "title": "Databricks SWE Intern 2027 \u2014 applications just opened",
+   "org": "Databricks",
+   "summary": "Summer 2027 software engineering internship applications are open as of this morning. Freshmen and sophomores eligible for the engineering track. Rolling review, closes November 8.",
+   "url": "https://www.databricks.com/company/careers/university-recruiting",
+   "category": "internship",
+   "audience": [
+    "freshman",
+    "sophomore",
+    "undergrad"
+   ],
+   "deadline": "2026-11-08",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "internship",
+    "swe",
+    "freshman-friendly",
+    "discord-ping"
+   ]
+  },
+  {
+   "id": "gm-stripe-2027",
+   "source": "gmail",
+   "thread": "inbox/Stripe University Recruiting",
+   "title": "Stripe Summer 2027 Software Engineering Internship \u2014 freshman applications now open",
+   "org": "Stripe",
+   "summary": "Applications for the Summer 2027 software engineering internship are open. Freshman and sophomore applicants are explicitly encouraged; no prior internship experience required. Rolling review, apply by November 15.",
+   "url": "https://stripe.com/jobs/university",
+   "category": "internship",
+   "audience": [
+    "freshman",
+    "sophomore",
+    "undergrad"
+   ],
+   "deadline": "2026-11-15",
+   "posted_at": "2026-10-24",
+   "tags": [
+    "internship",
+    "swe",
+    "freshman-friendly",
+    "paid"
+   ]
+  },
+  {
+   "id": "ol-janestreet-talk",
+   "source": "outlook",
+   "channel": "Siebel Center Events",
+   "title": "Siebel Corporate Event: Jane Street Tech Talk \u2014 'What we actually do all day'",
+   "org": "Jane Street",
+   "summary": "Jane Street engineers walk through a real trading-systems problem, then hold open Q&A with recruiters. Siebel Center 1404, Wednesday 6pm. Food provided.",
+   "url": "https://siebel.illinois.edu/events",
+   "category": "tech_talk",
+   "audience": [
+    "any"
+   ],
+   "event_date": "2026-10-28",
+   "posted_at": "2026-10-23",
+   "tags": [
+    "tech-talk",
+    "recruiting",
+    "siebel"
+   ]
+  },
+  {
+   "id": "dc-acm-sig-ai",
+   "source": "discord",
+   "channel": "#acm-sig-ai",
+   "title": "ACM SIG AI \u2014 Transformers from Scratch, week 3",
+   "org": "ACM @ UIUC",
+   "summary": "We build a small transformer from scratch in PyTorch. Beginners welcome, laptops required. Siebel 0216, Thursday 7pm.",
+   "category": "club_meeting",
+   "audience": [
+    "any"
+   ],
+   "event_date": "2026-10-29",
+   "posted_at": "2026-10-22",
+   "tags": [
+    "acm",
+    "machine-learning",
+    "ai",
+    "club"
+   ],
+   "url": "https://acm.illinois.edu/sig-ai"
+  },
+  {
+   "id": "sl-acm-sig-ai",
+   "source": "slack",
+   "channel": "#cs-opportunities",
+   "title": "ACM SIG AI meeting: Transformers from scratch, Thu 10/29 7pm Siebel 0216",
+   "org": "ACM @ UIUC",
+   "summary": "Weekly SIG AI session. This week: building a transformer from scratch. Open to all majors, no ML background required.",
+   "category": "club_meeting",
+   "audience": [
+    "any"
+   ],
+   "event_date": "2026-10-29",
+   "posted_at": "2026-10-24",
+   "tags": [
+    "acm",
+    "club",
+    "machine-learning"
+   ]
+  },
+  {
+   "id": "gh-hackillinois",
+   "source": "github",
+   "repo": "acm-uiuc/hackillinois-2027",
+   "title": "HackIllinois 2027 \u2014 applications close Nov 1",
+   "org": "HackIllinois",
+   "summary": "Issue #142 on the org repo links the applicant portal. Applications for HackIllinois 2027 close November 1; travel reimbursement applications are part of the same form.",
+   "url": "https://github.com/acm-uiuc/hackillinois-2027/issues/142",
+   "category": "hackathon",
+   "audience": [
+    "any"
+   ],
+   "deadline": "2026-11-01",
+   "event_date": "2027-02-19",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "hackathon",
+    "hackillinois",
+    "uiuc"
+   ]
+  },
+  {
+   "id": "sl-hackillinois",
+   "source": "slack",
+   "channel": "#hackillinois",
+   "title": "HackIllinois 2027 applications close Friday Nov 1",
+   "org": "HackIllinois",
+   "summary": "Reminder that apps shut Friday. Freshmen apply \u2014 we reserve spots for first-time hackers.",
+   "category": "hackathon",
+   "audience": [
+    "any"
+   ],
+   "deadline": "2026-11-01",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "hackathon",
+    "uiuc"
+   ],
+   "url": "https://hackillinois.org"
+  },
+  {
+   "id": "ol-urop-hci",
+   "source": "outlook",
+   "channel": "UROP Announcements",
+   "title": "UROP: paid undergraduate research assistant \u2014 Human-Computer Interaction lab",
+   "org": "UIUC UROP",
+   "summary": "The HCI lab is hiring an undergraduate research assistant for a study on AI-assisted writing tools. Paid stipend, 8-10 hrs/week. Freshmen eligible; apply by November 6.",
+   "category": "research",
+   "audience": [
+    "undergrad",
+    "freshman"
+   ],
+   "deadline": "2026-11-06",
+   "posted_at": "2026-10-21",
+   "tags": [
+    "research",
+    "urop",
+    "hci",
+    "paid"
+   ],
+   "url": "https://urop.illinois.edu/opportunities"
+  },
+  {
+   "id": "gm-phil-colloquium",
+   "source": "gmail",
+   "thread": "Philosophy-dept-l",
+   "title": "Philosophy Colloquium: The Ethics of Autonomous Agents",
+   "org": "UIUC Philosophy",
+   "summary": "Professor Mara Vance on moral responsibility for autonomous systems. Friday 3pm, English Building 160. Undergraduates welcome; readings circulated in advance.",
+   "category": "tech_talk",
+   "audience": [
+    "any"
+   ],
+   "event_date": "2026-10-30",
+   "posted_at": "2026-10-20",
+   "tags": [
+    "philosophy",
+    "ethics",
+    "ai"
+   ],
+   "url": "https://philosophy.illinois.edu/events"
+  },
+  {
+   "id": "ol-grainger-fair",
+   "source": "outlook",
+   "channel": "Grainger Engineering",
+   "title": "Grainger ECS Career Fair \u2014 Spring 2027",
+   "org": "Grainger College of Engineering",
+   "summary": "Over 200 companies recruiting for internships and full-time roles. Bring resumes; first-years encouraged to attend for practice.",
+   "category": "career_fair",
+   "audience": [
+    "any"
+   ],
+   "event_date": "2027-02-04",
+   "posted_at": "2026-10-18",
+   "tags": [
+    "career-fair",
+    "recruiting",
+    "illinois"
+   ],
+   "url": "https://ecs.engineering.illinois.edu/career-fair"
+  },
+  {
+   "id": "gm-msft-explore",
+   "source": "gmail",
+   "thread": "inbox/Microsoft University Recruiting",
+   "title": "Microsoft Explore Program \u2014 freshman and sophomore internship, Summer 2027",
+   "org": "Microsoft",
+   "summary": "The Explore program is designed for first- and second-year students: one rotation in software engineering, one in program management. Mentorship included. Apply by November 20.",
+   "url": "https://careers.microsoft.com/students",
+   "category": "internship",
+   "audience": [
+    "freshman",
+    "sophomore"
+   ],
+   "deadline": "2026-11-20",
+   "posted_at": "2026-10-19",
+   "tags": [
+    "internship",
+    "freshman-friendly",
+    "mentorship",
+    "paid"
+   ]
+  },
+  {
+   "id": "sl-mlh-mentors",
+   "source": "slack",
+   "channel": "#cs-opportunities",
+   "title": "MLH Local Hack Day \u2014 volunteer mentors needed (Sophomore and above)",
+   "org": "Major League Hacking",
+   "summary": "Looking for upperclassmen to mentor first-time hackers at Local Hack Day. Counts toward volunteer hours.",
+   "category": "competition",
+   "audience": [
+    "sophomore",
+    "junior",
+    "senior"
+   ],
+   "event_date": "2026-11-14",
+   "posted_at": "2026-10-23",
+   "tags": [
+    "hackathon",
+    "volunteer"
+   ],
+   "url": "https://mlh.io/local-hack-day"
+  },
+  {
+   "id": "li-phd-theory-reu",
+   "source": "linkedin",
+   "title": "REU: Theory of Computing research position (PhD-track candidates)",
+   "org": "Simons Institute",
+   "summary": "Summer REU in computational complexity. Open to PhD students and PhD-bound seniors with graduate coursework in algorithms.",
+   "category": "research",
+   "audience": [
+    "phd"
+   ],
+   "deadline": "2026-11-30",
+   "posted_at": "2026-10-22",
+   "tags": [
+    "research",
+    "reu"
+   ]
+  },
+  {
+   "id": "hs-quantum-grad",
+   "source": "handshake",
+   "title": "Quantum Systems Research Intern \u2014 Graduate students only",
+   "org": "IonQ",
+   "summary": "Graduate-level internship on trapped-ion control systems. Requires an MS or PhD in physics or EE.",
+   "category": "internship",
+   "audience": [
+    "masters",
+    "phd"
+   ],
+   "deadline": "2026-12-15",
+   "posted_at": "2026-10-23",
+   "tags": [
+    "research",
+    "quantum"
+   ]
+  },
+  {
+   "id": "gm-treehacks",
+   "source": "gmail",
+   "thread": "inbox/TreeHacks",
+   "title": "TreeHacks 2026 applications are open",
+   "org": "Stanford",
+   "summary": "Apply now for TreeHacks 2026 at Stanford. Travel reimbursements available.",
+   "category": "hackathon",
+   "audience": [
+    "any"
+   ],
+   "deadline": "2026-01-10",
+   "event_date": "2026-02-13",
+   "posted_at": "2025-12-01",
+   "tags": [
+    "hackathon"
+   ]
+  },
+  {
+   "id": "li-commission-sdr",
+   "source": "linkedin",
+   "title": "Sales Development Representative \u2014 immediate start, 100% commission",
+   "org": "NorthPoint Growth",
+   "summary": "Commission-only SDR role. Cold calling 150 dials a day. High earners clear six figures.",
+   "category": "new_grad_role",
+   "audience": [
+    "any"
+   ],
+   "posted_at": "2026-10-24",
+   "tags": [
+    "sales"
+   ]
+  },
+  {
+   "id": "web-airdrop",
+   "source": "web",
+   "title": "Passive income: crypto airdrop farming in 2026",
+   "org": "CoinSignal Daily",
+   "summary": "How to farm crypto airdrops with 12 wallets. Nft mint calendar included.",
+   "category": "newsletter",
+   "posted_at": "2026-10-24",
+   "tags": [
+    "crypto"
+   ]
+  },
+  {
+   "id": "gm-unpaid-ra",
+   "source": "gmail",
+   "thread": "inbox/Research Opportunities",
+   "title": "Unpaid research assistant position \u2014 3+ years experience required",
+   "org": "Independent Lab",
+   "summary": "Unpaid remote research assistant. Requires 3+ years experience in causal inference and publication record.",
+   "category": "research",
+   "audience": [
+    "any"
+   ],
+   "deadline": "2026-11-10",
+   "posted_at": "2026-10-23",
+   "tags": [
+    "research"
+   ]
+  },
+  {
+   "id": "gm-spotify",
+   "source": "gmail",
+   "thread": "inbox/Spotify",
+   "title": "Your Spotify Premium receipt",
+   "org": "Spotify",
+   "summary": "Your monthly subscription was renewed. $5.99 charged to card ending 4412.",
+   "category": "newsletter",
+   "posted_at": "2026-10-24",
+   "tags": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "sl-pizza",
+   "source": "slack",
+   "channel": "#random",
+   "title": "Free pizza in Siebel atrium right now",
+   "org": "CS Student Org",
+   "summary": "Leftover pizza from the corporate event. First come first served.",
+   "category": "social",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "food"
+   ]
+  },
+  {
+   "id": "dc-monitor",
+   "source": "discord",
+   "channel": "#marketplace",
+   "title": "Anyone selling a used monitor?",
+   "org": "UIUC CS Discord",
+   "summary": "Looking for a 27 inch 1440p monitor under $150. DM me.",
+   "category": "social",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "marketplace"
+   ]
+  },
+  {
+   "id": "gh-oneai-issue",
+   "source": "github",
+   "repo": "team/oneai",
+   "title": "Issue assigned to you: ranking dedupe drops cross-source duplicates",
+   "org": "oneai",
+   "summary": "Cross-source merging misses cases where one source renames the event. Seen with HackIllinois.",
+   "url": "https://github.com/team/oneai/issues/8",
+   "category": "other",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "github-notification"
+   ]
+  }
+ ]
 }
