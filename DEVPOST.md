@@ -13,7 +13,7 @@ OneAI
 ## Elevator pitch (tagline field, ≤200 chars)
 
 ```
-One read-only dashboard that reads every platform a student uses, throws away what they can't act on, merges duplicates across sources, and ranks what's left against who they actually are.
+One dashboard that reads every platform a student uses, throws away what they can't act on, merges duplicates across sources, and tells them the next three things to do — with the link to do it.
 ```
 
 ---
@@ -35,7 +35,8 @@ OneAI reads every platform in one read-only pass and returns a single dashboard:
 - **Filters before it ranks.** You are never shown a PhD-only role, an expired deadline, a blocked topic, or a job you told it you don't want — no matter how fresh or keyword-rich it is. Every suppressed item keeps a *shadow score* so you can see what a naive feed would have handed you.
 - **Merges duplicates across platforms.** The HackIllinois deadline arriving in Slack and on GitHub becomes one row, with a trust boost for the second confirmation.
 - **Ranks against one person.** Six weighted signals — interest, value, urgency, freshness, trust, career — with a plain-language reason line for every decision, including the cuts.
-- **Never acts.** No send, reply, archive, delete, or label. Read-only by design.
+- **Turns ranking into action items.** The top of the board is three instructions, not a list: `APPLY NOW · Databricks SWE Intern 2027 · 14d to apply · [Apply →]`. A Discord ping that a role opened becomes one click.
+- **Stays out of your way once you decide.** Done, Save and Not-for-me are remembered in the browser; the queue shortens as you work it. Read-only on the inbox — never send, reply, archive or label.
 
 ### How we built it
 
