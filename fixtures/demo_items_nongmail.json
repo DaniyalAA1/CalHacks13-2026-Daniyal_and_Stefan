@@ -1,6 +1,29 @@
 {
- "note": "Seed inbox for platforms whose connector is not yet authorized. Never present as live.",
+ "note": "Seed inbox used for demo runs when a live connector returns nothing. Dates are relative to 2026-10-25 (Cal Hacks weekend).",
  "items": [
+  {
+   "id": "dc-databricks-swe-2027",
+   "source": "discord",
+   "channel": "#internships",
+   "title": "Databricks SWE Intern 2027 \u2014 applications just opened",
+   "org": "Databricks",
+   "summary": "Summer 2027 software engineering internship applications are open as of this morning. Freshmen and sophomores eligible for the engineering track. Rolling review, closes November 8.",
+   "url": "https://www.databricks.com/company/careers/university-recruiting",
+   "category": "internship",
+   "audience": [
+    "freshman",
+    "sophomore",
+    "undergrad"
+   ],
+   "deadline": "2026-11-08",
+   "posted_at": "2026-10-25",
+   "tags": [
+    "internship",
+    "swe",
+    "freshman-friendly",
+    "discord-ping"
+   ]
+  },
   {
    "id": "ol-janestreet-talk",
    "source": "outlook",
@@ -39,7 +62,8 @@
     "machine-learning",
     "ai",
     "club"
-   ]
+   ],
+   "url": "https://acm.illinois.edu/sig-ai"
   },
   {
    "id": "sl-acm-sig-ai",
@@ -97,7 +121,8 @@
    "tags": [
     "hackathon",
     "uiuc"
-   ]
+   ],
+   "url": "https://hackillinois.org"
   },
   {
    "id": "ol-urop-hci",
@@ -118,7 +143,8 @@
     "urop",
     "hci",
     "paid"
-   ]
+   ],
+   "url": "https://urop.illinois.edu/opportunities"
   },
   {
    "id": "ol-grainger-fair",
@@ -137,7 +163,8 @@
     "career-fair",
     "recruiting",
     "illinois"
-   ]
+   ],
+   "url": "https://ecs.engineering.illinois.edu/career-fair"
   },
   {
    "id": "sl-mlh-mentors",
@@ -157,7 +184,8 @@
    "tags": [
     "hackathon",
     "volunteer"
-   ]
+   ],
+   "url": "https://mlh.io/local-hack-day"
   },
   {
    "id": "li-phd-theory-reu",
