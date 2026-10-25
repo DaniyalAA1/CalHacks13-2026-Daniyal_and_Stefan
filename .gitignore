@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# generated output
+oneai-dashboard.html
+brief.json
+brief.md
+items_*.json
+raw-*.json
+profile.custom.json
