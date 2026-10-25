@@ -1,12 +1,28 @@
 #!/usr/bin/env python3
 """Tests for the OneAI relevance engine.  Run: python3 tests_oneai.py"""
 import json
+import os
 import sys
 from datetime import date
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 import oneai_rank as R
 
-PROFILE = json.load(open("profile.example.json", encoding="utf-8"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def data_path(name: str) -> str:
+    """Find a fixture in either the flat dev layout or the repo layout."""
+    for d in (HERE, os.path.join(ROOT, "profiles"), os.path.join(ROOT, "fixtures")):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return name
+
+
+PROFILE = json.load(open(data_path("profile.example.json"), encoding="utf-8"))
 TODAY = date(2026, 10, 25)
 PASS, FAIL = 0, 0
 
@@ -101,7 +117,7 @@ h = R.run([base()], humanist, TODAY)
 check("ranking is personal, not universal", cs > (h["surfaced"][0]["score"] if h["surfaced"] else 0))
 
 print("stats")
-b = run(json.load(open("demo_items.json", encoding="utf-8"))["items"])
+b = run(json.load(open(data_path("demo_items.json"), encoding="utf-8"))["items"])
 check("demo suppression rate is meaningful", b["stats"]["suppression_rate"] > 20, b["stats"])
 check("demo merges the known duplicates", b["stats"]["duplicates_merged"] == 2, b["stats"])
 check("no surfaced item is a suppressed-rule item", all("rule" not in s for s in b["surfaced"]))
