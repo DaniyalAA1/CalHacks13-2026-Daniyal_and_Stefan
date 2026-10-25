@@ -3,88 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneAI — everything you'd otherwise check</title>
+<title>OneAI</title>
 <style>__STYLES__</style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">
-    <div class="mark">1</div><b>OneAI</b>
-    <span>one dashboard for every platform</span>
-  </div>
-  <div class="ro"><i></i>read-only · never sends or changes anything</div>
-  <div class="search">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-      <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" placeholder="Search everything" autocomplete="off" spellcheck="false">
-  </div>
-</div>
-
-<div class="subbar">
-  <span class="lbl">Tuned for</span>
-  <div class="seg" id="personas"></div>
-  <div class="whoami" id="whoami"></div>
-</div>
-
-<div class="app">
-  <aside class="rail">
-    <h4>Platforms</h4>
-    <div class="slist" id="sources"></div>
-    <h4>Keys</h4>
-    <div class="legend">
-      <kbd>j</kbd> <kbd>k</kbd> move · <kbd>enter</kbd> expand<br>
-      <kbd>1</kbd>–<kbd>6</kbd> tabs · <kbd>/</kbd> search · <kbd>esc</kbd> clear
+<header>
+  <div class="wrap hrow">
+    <div class="mark">1</div>
+    <b>OneAI</b>
+    <span class="hnote">your inbox is read-only · this board is yours</span>
+    <div class="hright">
+      <div class="search"><input id="q" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+      <button class="ghost" id="reset" title="Clear everything you marked">Reset</button>
     </div>
-  </aside>
+  </div>
+</header>
 
-  <section class="feed">
-    <div class="tabbar" id="tabs">
-      <button class="tb on" data-tab="today">Today<span class="c" data-c="today"></span></button>
-      <button class="tb" data-tab="opps">Opportunities<span class="c" data-c="opps"></span></button>
-      <button class="tb" data-tab="events">Events<span class="c" data-c="events"></span></button>
-      <button class="tb" data-tab="apps">Applications<span class="c" data-c="apps"></span></button>
-      <button class="tb" data-tab="noise">Below the bar<span class="c" data-c="noise"></span></button>
-      <button class="tb" data-tab="supp">Suppressed<span class="c" data-c="supp"></span></button>
-    </div>
-    <p class="feedhint" id="hint"></p>
-    <div class="rowlist" id="list"></div>
+<div class="wrap">
+  <div class="pbar">
+    <span class="lbl">Board for</span>
+    <div class="seg" id="personas"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="srcs" id="srcs"></div>
+
+  <section class="next" id="nextwrap">
+    <h2>Do these next</h2>
+    <div class="moves" id="moves"></div>
   </section>
 
-  <aside class="context">
-    <div class="panel">
-      <div class="big" id="bigN">—</div>
-      <p>items you did not have to open, read and judge yourself</p>
-      <div class="kw" id="pos"></div>
-      <div class="kw neg" id="neg"></div>
-      <div class="kw blk" id="blk"></div>
-    </div>
-    <div class="panel">
-      <h4>Run</h4>
-      <div class="kv"><span>scanned</span><b id="sRaw">—</b></div>
-      <div class="kv"><span>surfaced</span><b id="sSurf">—</b></div>
-      <div class="kv"><span>duplicates merged</span><b id="sDup">—</b></div>
-      <div class="kv"><span>filtered out</span><b id="sSupp">—</b></div>
-      <div class="kv"><span>below the bar</span><b id="sNoise">—</b></div>
-    </div>
-    <div class="panel">
-      <h4>Why you didn't see something</h4>
-      <p id="hiddenNote"></p>
-    </div>
-  </aside>
-</div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="today">Today<span class="c" data-c="today"></span></button>
+    <button class="tab" data-tab="opps">Opportunities<span class="c" data-c="opps"></span></button>
+    <button class="tab" data-tab="events">Events<span class="c" data-c="events"></span></button>
+    <button class="tab" data-tab="done">Handled<span class="c" data-c="done"></span></button>
+    <button class="tab" data-tab="hidden">Not for me<span class="c" data-c="hidden"></span></button>
+    <button class="tab" data-tab="cut">Filtered out<span class="c" data-c="cut"></span></button>
+  </div>
 
-<footer>
-  Generated __DATE__ by <code>oneai_rank.py</code>. Every score and reason line comes from a real engine run.
-  Platforms marked <span style="color:var(--warn)">seed</span> are placeholders until that connector is authorized;
-  Gmail is live from the connected account.
-</footer>
+  <div class="rows" id="rows"></div>
+
+  <footer>
+    <div id="prov"></div>
+    <div style="margin-top:8px">
+      <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>enter</kbd> open · <kbd>x</kbd> done · <kbd>s</kbd> save ·
+      <kbd>/</kbd> search · <kbd>1</kbd>–<kbd>6</kbd> tabs
+    </div>
+    <div style="margin-top:8px">Generated __DATE__ · every score and reason comes from <code>oneai_rank.py</code> · OneAI never sends, replies, archives or labels anything.</div>
+  </footer>
+</div>
 
 <script>
 const DATA = __DATA__;
-const EVENTS = __EVENTS__, OPPS = __OPPS__;
-
-let persona = DATA.personas[0].id, tab = "today", srcFilter = "all", query = "", cursor = -1;
+const EVENTS = __EVENTS__, OPPS = __OPPS__, TODAY = "__TODAY__";
 
 const LIVE = new Set(DATA.sources.filter(s => s.status === "live").map(s => s.id));
 const $ = s => document.querySelector(s);
@@ -92,163 +65,228 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? "" : s)
   .replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function P(){ return DATA.personas.find(p=>p.id===persona); }
-function brief(){ return P().brief; }
-
-function tabItems(){
-  const b = brief();
-  if(tab==="today") return b.surfaced;
-  if(tab==="noise") return b.noise;
-  if(tab==="supp") return b.suppressed;
-  if(tab==="apps") return b.surfaced.filter(i=>i.category==="application_update");
-  if(tab==="events") return b.surfaced.filter(i=>EVENTS.includes(i.category));
-  return b.surfaced.filter(i=>OPPS.includes(i.category));
-}
-function counts(){
-  const b = brief();
-  return {
-    today: b.surfaced.length,
-    opps: b.surfaced.filter(i=>OPPS.includes(i.category)).length,
-    events: b.surfaced.filter(i=>EVENTS.includes(i.category)).length,
-    apps: b.surfaced.filter(i=>i.category==="application_update").length,
-    noise: b.noise.length,
-    supp: b.suppressed.length
-  };
-}
-const HINTS = {
-  today: "Ranked for this person, highest first. Every row explains itself.",
-  opps: "Roles, research, fellowships and scholarships that survived the filters.",
-  events: "Things happening at a specific time — the ones with a date attached.",
-  apps: "Status changes on things you already applied to, not new leads.",
-  noise: "Arrived, but scored below your bar. Kept here so nothing is silently deleted.",
-  supp: "Filtered before scoring. Shadow score shows how high it would have ranked."
+/* ---------- personal board state (persists in this browser only) ---------- */
+const KEY = "oneai.board.v1";
+let state = { done: [], saved: [], hidden: [] };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const has = (k, id) => state[k].includes(id);
+const toggle = (k, id) => {
+  state[k] = has(k, id) ? state[k].filter(x => x !== id) : state[k].filter(x => x !== id).concat(id);
+  if (k === "done" && has("done", id)) { state.hidden = state.hidden.filter(x => x !== id); }
+  if (k === "hidden" && has("hidden", id)) { state.done = state.done.filter(x => x !== id); }
+  persist(); render();
 };
 
-function scoreClass(s, kind){
-  if(kind==="supp") return "bad";
-  if(s>=70) return "";
-  if(s>=55) return "mid";
-  return "low";
-}
+/* ---------- per-person view ---------- */
+let persona = DATA.personas[0].id, tab = "today", src = "all", query = "", cursor = -1;
+const P = () => DATA.personas.find(p => p.id === persona);
 
-function row(it, i, kind){
-  const reasons = (it.reasons||[]).map(r=>{
-    const [head, ...rest] = r.split(": ");
-    return `<li><b>${esc(head)}</b>${rest.length?": "+esc(rest.join(": ")):""}</li>`;
-  }).join("");
-  const list = it.sources || [it.source];
-  const srcs = list.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
-  const seed = list.every(s => !LIVE.has(s)) ? `<span class="chip seed" title="bundled fixture until this connector is authorized">seed</span>` : "";
-  const act = it.action
-    ? `<span class="chip act${/today|now|\d+\s*d left|closes/i.test(it.action)?" urgent":""}">${esc(it.action)}</span>`
-    : "";
-  const extra = kind==="supp"
-    ? `<div class="shadow">would have scored <b>${it.score}</b> · <span class="rule">${esc(it.rule)}</span> ${esc(it.reason)}</div>`
-    : "";
-  const why = reasons
-    ? `<details><summary>${kind==="surfaced"?"scoring":kind==="supp"?"why suppressed":"why below the bar"}</summary><ul class="why">${reasons}</ul></details>`
-    : "";
-  return `<article class="row ${kind==="surfaced"?"":kind==="supp"?"supp":""}" data-i="${i}">
-    <div class="score ${scoreClass(it.score, kind)}">${it.score}</div>
+function days(iso){
+  if(!iso) return null;
+  return Math.round((new Date(iso + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 86400000);
+}
+function verb(it){
+  if(it.category === "application_update") return ["TRACK", "track"];
+  if(EVENTS.includes(it.category)) return ["RSVP", "rsvp"];
+  if(it.category === "job_alert") return ["OPEN", "open"];
+  if(it.deadline) return ["APPLY NOW", ""];
+  return ["OPEN", "open"];
+}
+function cta(it){
+  if(!it.url) return ["no link in source", "nolink"];
+  if(it.category === "application_update") return ["Open email →", ""];
+  if(EVENTS.includes(it.category)) return ["Event page →", ""];
+  if(it.url.includes("mail.google")) return ["Open email →", ""];
+  return ["Apply →", ""];
+}
+function when(it){
+  const dd = days(it.deadline), de = days(it.event_date);
+  if(dd !== null && dd >= 0 && dd <= 14) return [dd === 0 ? "closes today" : dd + "d to apply", true];
+  if(de !== null && de >= 0 && de <= 7)  return [de === 0 ? "today" : de === 1 ? "tomorrow" : "in " + de + "d", true];
+  if(dd !== null && dd > 14) return [dd + "d to apply", false];
+  return [null, false];
+}
+function isSeed(it){ return (it.sources || [it.source]).every(s => !LIVE.has(s)); }
+function scoreOf(it){ return it.score + (has("saved", it.id) ? 6 : 0); }
+
+/* ---------- pieces ---------- */
+function linkBits(it){
+  const [label, cls] = cta(it);
+  return it.url
+    ? `<a class="go ${cls}" href="${esc(it.url)}" target="_blank" rel="noopener">${label}</a>`
+    : `<span class="go nolink">${label}</span>`;
+}
+function metaBits(it){
+  const [w, hot] = when(it);
+  const bits = [];
+  if(it.org) bits.push(`<span>${esc(it.org)}</span>`);
+  bits.push((it.sources || [it.source]).map(s => `<span>${esc(s)}</span>`).join(" + "));
+  if(w) bits.push(`<span class="pill ${hot ? "hot" : ""}">${esc(w)}</span>`);
+  if(isSeed(it)) bits.push(`<span class="pill seed" title="bundled fixture until this connector is authorized">seed</span>`);
+  return bits.join("");
+}
+function moveCard(it){
+  const [v, vc] = verb(it);
+  return `<div class="move ${has("done", it.id) ? "done" : ""}">
+    <div class="verb ${vc}">${v}</div>
     <div>
-      <h3>${esc(it.title)}</h3>
-      <div class="rowmeta">${srcs}${seed}<span class="org">${esc(it.org||"")}</span>${act}</div>
-      ${it.summary?`<p class="rowsum">${esc(it.summary)}</p>`:""}
-      ${extra}${why}
+      <a class="t" href="${esc(it.url || "#")}" ${it.url ? 'target="_blank" rel="noopener"' : ""}>${esc(it.title)}</a>
+      <div class="m">${metaBits(it)}</div>
     </div>
-  </article>`;
+    <div style="display:flex;gap:6px;align-items:center">${linkBits(it)}
+      <button class="mini yes" data-act="done" data-id="${esc(it.id)}">Done</button></div>
+  </div>`;
+}
+function row(it, kind){
+  const reasons = (it.reasons || []).map(r => {
+    const [h, ...rest] = r.split(": ");
+    return `<li><b>${esc(h)}</b>${rest.length ? ": " + esc(rest.join(": ")) : ""}</li>`;
+  }).join("");
+  const sc = kind === "cut" ? "bad" : scoreOf(it) >= 70 ? "" : scoreOf(it) >= 55 ? "mid" : "low";
+  const shadow = kind === "cut"
+    ? `<div class="m" style="margin-top:6px">would have scored <b style="font-family:var(--mono);color:var(--warn)">${it.score}</b>
+        <span class="rule">${esc(it.rule)}</span> ${esc(it.reason)}</div>` : "";
+  const saved = has("saved", it.id) ? `<span class="pill">saved</span>` : "";
+  return `<div class="row ${has("done", it.id) ? "done" : ""}" data-id="${esc(it.id)}">
+    <div class="score ${sc}">${kind === "cut" ? it.score : scoreOf(it)}</div>
+    <div>
+      <a class="t" href="${esc(it.url || "#")}" ${it.url ? 'target="_blank" rel="noopener"' : ""}>${esc(it.title)}</a>
+      <div class="m">${metaBits(it)}${saved}</div>
+      ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
+      ${shadow}
+      ${reasons ? `<details><summary>${kind === "cut" ? "why it was cut" : "why this ranks here"}</summary><ul class="why">${reasons}</ul></details>` : ""}
+    </div>
+    <div class="acts">
+      ${linkBits(it)}
+      <button class="mini yes" data-act="${has("done", it.id) ? "undone" : "done"}" data-id="${esc(it.id)}">${has("done", it.id) ? "Undo" : "Done"}</button>
+      <button class="mini" data-act="save" data-id="${esc(it.id)}">${has("saved", it.id) ? "Unsave" : "Save"}</button>
+      <button class="mini no" data-act="${has("hidden", it.id) ? "unhide" : "hide"}" data-id="${esc(it.id)}">${has("hidden", it.id) ? "Unhide" : "Not for me"}</button>
+    </div>
+  </div>`;
 }
 
-function renderSources(){
-  $("#sources").innerHTML = DATA.sources.map(s=>{
-    const n = s.count || 0;
-    const st = n===0 ? "none" : (s.status==="live" ? "live" : "seed");
-    return `<div class="sitem ${srcFilter===s.id?"on":""} ${n?"":"off"}" data-src="${s.id}">
-      <span class="sdot ${st}"></span>
-      <span class="nm">${esc(s.label)}</span>
-      <span class="ct">${n||"—"}</span></div>`;
-  }).join("");
-  $$(".sitem").forEach(el=>el.onclick=()=>{
-    if(el.classList.contains("off")) return;
-    srcFilter = srcFilter===el.dataset.src ? "all" : el.dataset.src;
-    cursor = -1; render();
-  });
+/* ---------- render ---------- */
+function pool(){
+  // Only what cleared the bar is a candidate for the board. Everything below it
+  // stays out of the way — that is the whole product — but the count is on screen.
+  const b = P().brief;
+  return b.surfaced.map(i => ({ i, kind: "row" }))
+    .concat(b.suppressed.map(i => ({ i, kind: "cut" })));
+}
+function select(t, list){
+  if(t === "cut") return list.filter(x => x.kind === "cut");
+  let out = list.filter(x => x.kind === "row" && !has("hidden", x.i.id) && !has("done", x.i.id));
+  if(t === "opps") out = out.filter(x => OPPS.includes(x.i.category));
+  if(t === "events") out = out.filter(x => EVENTS.includes(x.i.category));
+  if(src !== "all") out = out.filter(x => (x.i.sources || [x.i.source]).includes(src));
+  if(query) out = out.filter(x => ((x.i.title || "") + " " + (x.i.org || "") + " " + (x.i.summary || "")).toLowerCase().includes(query));
+  return out.sort((a, c) => scoreOf(c.i) - scoreOf(a.i));
 }
 
 function render(){
   const p = P(), b = p.brief;
-  $("#whoami").innerHTML = `<b>${esc(p.name)}</b> · ${esc(p.degree)} · ${esc(p.majors)} — same ${b.stats.raw_items} items, ranked for this person`;
-  $("#pos").innerHTML = p.positives.slice(0,9).map(k=>`<span>${esc(k)}</span>`).join("");
-  $("#neg").innerHTML = p.negatives.slice(0,7).map(k=>`<span>${esc(k)}</span>`).join("");
-  $("#blk").innerHTML = p.blocks.slice(0,6).map(k=>`<span>${esc(k)}</span>`).join("");
-  $("#bigN").textContent = b.stats.suppressed + b.stats.noise;
-  $("#sRaw").textContent = b.stats.raw_items;
-  $("#sSurf").textContent = b.stats.surfaced;
-  $("#sDup").textContent = b.stats.duplicates_merged;
-  $("#sSupp").textContent = b.stats.suppressed;
-  $("#sNoise").textContent = b.stats.noise;
-  $("#hint").textContent = HINTS[tab];
 
-  const top = b.suppressed.slice().sort((a,c)=>c.score-a.score)[0];
-  $("#hiddenNote").innerHTML = top
-    ? `<b style="color:var(--text)">${esc(top.title)}</b> scored <b style="color:var(--warn)">${top.score}</b> — higher than rows you did see — and was cut on <span class="rule">${esc(top.rule)}</span> before ranking. Filters run first, so junk can never win on freshness alone.`
-    : "Nothing was hard-filtered in this batch.";
+  $("#stats").innerHTML =
+    `<b>${b.stats.raw_items}</b> scanned · <b>${b.stats.surfaced}</b> worth your time · ` +
+    `<b>${b.stats.duplicates_merged}</b> merged · <b>${b.stats.suppressed}</b> filtered · ` +
+    `<b>${state.done.length}</b> handled`;
 
-  const c = counts();
-  $$("[data-c]").forEach(el=>el.textContent = c[el.dataset.c]);
+  const b2 = P().brief;
+  const counts = {};
+  [...b2.surfaced, ...b2.noise, ...b2.suppressed].forEach(it => (it.sources || [it.source]).forEach(s => counts[s] = (counts[s] || 0) + 1));
+  $("#srcs").innerHTML = DATA.sources.filter(s => counts[s.id]).map(s => {
+    const st = LIVE.has(s.id) ? "live" : "seed";
+    return `<button class="schip ${src === s.id ? "on" : ""}" data-src="${s.id}">
+      <span class="sdot ${st}"></span>${esc(s.label)}<span class="n">${counts[s.id]}</span></button>`;
+  }).join("") + `<button class="schip ${src === "all" ? "on" : ""}" data-src="all">all platforms</button>`;
 
-  let list = tabItems();
-  const kind = tab==="supp"?"supp":tab==="noise"?"noise":"surfaced";
-  if(srcFilter!=="all") list = list.filter(i=>(i.sources||[i.source]).includes(srcFilter));
-  if(query) list = list.filter(i=>((i.title||"")+" "+(i.org||"")+" "+(i.summary||"")).toLowerCase().includes(query));
+  const all = select("today", pool());
+  const moves = all.slice(0, 3);
+  $("#moves").innerHTML = moves.length
+    ? moves.map(m => moveCard(m.i)).join("")
+    : `<div class="empty">Nothing left to do — everything above is handled or hidden.</div>`;
 
-  $("#list").innerHTML = list.length
-    ? list.map((it,i)=>row(it,i,kind)).join("")
-    : `<div class="empty">Nothing in this view${srcFilter!=="all"?` for ${esc(srcFilter)}`:""}${query?` matching “${esc(query)}”`:""}.</div>`;
+  let list;
+  if(tab === "done")       list = b2.surfaced.filter(i => has("done", i.id)).map(i => ({ i, kind: "row" }));
+  else if(tab === "hidden") list = b2.surfaced.filter(i => has("hidden", i.id)).map(i => ({ i, kind: "row" }));
+  else                      list = select(tab, pool());
+  $("#rows").innerHTML = list.length
+    ? list.map(x => row(x.i, x.kind)).join("")
+    : `<div class="empty">${tab === "done" ? "Nothing marked done yet — hit Done on a card and it lands here." : tab === "hidden" ? "Nothing hidden. “Not for me” keeps an item out of the way and remembers the choice." : "Nothing here for this filter."}</div>`;
 
-  renderSources();
+  const dc = DATA.personas[0].brief;
+  $("#prov").innerHTML =
+    `Live: ${DATA.sources.filter(s => LIVE.has(s.id)).map(s => s.label + " (" + (counts[s.id] || 0) + ")").join(", ") || "none"} · ` +
+    `Seed (connector not authorized yet): ${DATA.sources.filter(s => !LIVE.has(s.id) && counts[s.id]).map(s => s.label).join(", ") || "none"}. ` +
+    `Filtered out view shows what the engine refused to rank and the shadow score it would have earned.`;
+
+  const cnt = {
+    today: select("today", pool()).length,
+    opps: select("opps", pool()).length,
+    events: select("events", pool()).length,
+    done: state.done.length,
+    hidden: state.hidden.length,
+    cut: b.suppressed.length
+  };
+  $$("[data-c]").forEach(el => el.textContent = cnt[el.dataset.c] || 0);
   cursor = -1;
 }
 
-/* ---------- interactions ---------- */
-$("#personas").innerHTML = DATA.personas.map((p,i)=>
-  `<button class="${i===0?"on":""}" data-p="${p.id}">
-     <span class="av">${esc(p.name[0])}</span>${esc(p.name)}</button>`).join("");
-$$("#personas button").forEach(b=>b.onclick=()=>{
-  $$("#personas button").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on"); persona=b.dataset.p; render();
+/* ---------- wiring ---------- */
+$("#personas").innerHTML = DATA.personas.map((p, i) =>
+  `<button class="${i === 0 ? "on" : ""}" data-p="${p.id}"><span class="av">${esc(p.name[0])}</span>${esc(p.name)}</button>`).join("");
+$$("#personas button").forEach(b => b.onclick = () => {
+  $$("#personas button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); persona = b.dataset.p; render();
 });
-$$(".tb").forEach(b=>b.onclick=()=>{
-  $$(".tb").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on"); tab=b.dataset.tab; render();
+$$(".tab").forEach(b => b.onclick = () => {
+  $$(".tab").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); tab = b.dataset.tab; render();
 });
-$("#q").oninput = e => { query=e.target.value.toLowerCase().trim(); render(); };
+$("#q").oninput = e => { query = e.target.value.toLowerCase().trim(); render(); };
+$("#reset").onclick = () => { state = { done: [], saved: [], hidden: [] }; persist(); render(); };
 
-const TABS = ["today","opps","events","apps","noise","supp"];
-document.addEventListener("keydown", e=>{
-  if(e.target.tagName === "INPUT"){
-    if(e.key === "Escape"){ e.target.value=""; query=""; e.target.blur(); render(); }
+document.addEventListener("click", e => {
+  const s = e.target.closest(".schip");
+  if(s){ src = s.dataset.src; render(); return; }
+  const a = e.target.closest("[data-act]");
+  if(a){
+    const id = a.dataset.id, act = a.dataset.act;
+    if(act === "save") toggle("saved", id);
+    else if(act === "done") toggle("done", id);
+    else if(act === "undone") toggle("done", id);
+    else if(act === "hide") toggle("hidden", id);
+    else if(act === "unhide") toggle("hidden", id);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") {
+    if (e.key === "Escape") { e.target.value = ""; query = ""; e.target.blur(); render(); }
     return;
   }
-  if(e.key === "/"){ e.preventDefault(); $("#q").focus(); return; }
-  if(e.key === "j" || e.key === "k"){
-    const rows = $$(".row");
-    if(!rows.length) return;
-    cursor = Math.max(0, Math.min(rows.length-1, cursor + (e.key==="j"?1:-1)));
-    rows.forEach(r=>r.classList.remove("focus"));
-    rows[cursor].classList.add("focus");
-    rows[cursor].scrollIntoView({block:"center", behavior:"smooth"});
+  if (e.key === "/") { e.preventDefault(); $("#q").focus(); return; }
+  const rows = $$(".row");
+  if (e.key === "j" || e.key === "k") {
+    if (!rows.length) return;
+    cursor = Math.max(0, Math.min(rows.length - 1, cursor + (e.key === "j" ? 1 : -1)));
+    rows.forEach(r => r.style.outline = "");
+    rows[cursor].style.outline = "1px solid var(--acc-line)";
+    rows[cursor].scrollIntoView({ block: "center", behavior: "smooth" });
     return;
   }
-  if(e.key === "Enter" && cursor >= 0){
-    const d = $$(".row")[cursor] && $$(".row")[cursor].querySelector("details");
-    if(d) d.open = !d.open;
-    return;
+  if (cursor >= 0 && rows[cursor]) {
+    const id = rows[cursor].dataset.id;
+    if (e.key === "x") { toggle("done", id); return; }
+    if (e.key === "s") { toggle("saved", id); return; }
+    if (e.key === "Enter") { const l = rows[cursor].querySelector("a.t"); if (l) window.open(l.href, "_blank"); }
   }
-  const n = parseInt(e.key,10);
-  if(n >= 1 && n <= TABS.length){
-    tab = TABS[n-1];
-    $$(".tb").forEach(x=>x.classList.toggle("on", x.dataset.tab===tab));
+  const n = parseInt(e.key, 10);
+  const names = ["today", "opps", "events", "done", "hidden", "cut"];
+  if (n >= 1 && n <= names.length) {
+    tab = names[n - 1];
+    $$(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
     render();
   }
 });
