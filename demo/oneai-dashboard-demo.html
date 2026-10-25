@@ -162,6 +162,7 @@ body{
   font-size:10.5px;text-transform:lowercase;letter-spacing:.01em;background:var(--surface);
 }
 .chip.act{color:var(--acc);border-color:var(--acc-dim);background:rgba(182,240,156,.07);text-transform:none}
+.chip.seed{color:var(--warn);border-color:#4a3a17;background:rgba(251,191,36,.07);text-transform:none}
 .chip.urgent{color:var(--warn);border-color:#4a3a17;background:rgba(251,191,36,.07);text-transform:none}
 .org{color:var(--muted)}
 .rowsum{
@@ -309,6 +310,7 @@ const EVENTS = ["career_fair", "club_meeting", "competition", "corporate_event",
 
 let persona = DATA.personas[0].id, tab = "today", srcFilter = "all", query = "", cursor = -1;
 
+const LIVE = new Set(DATA.sources.filter(s => s.status === "live").map(s => s.id));
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? "" : s)
@@ -358,7 +360,9 @@ function row(it, i, kind){
     const [head, ...rest] = r.split(": ");
     return `<li><b>${esc(head)}</b>${rest.length?": "+esc(rest.join(": ")):""}</li>`;
   }).join("");
-  const srcs = (it.sources||[it.source]).map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+  const list = it.sources || [it.source];
+  const srcs = list.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+  const seed = list.every(s => !LIVE.has(s)) ? `<span class="chip seed" title="bundled fixture until this connector is authorized">seed</span>` : "";
   const act = it.action
     ? `<span class="chip act${/today|now|\d+\s*d left|closes/i.test(it.action)?" urgent":""}">${esc(it.action)}</span>`
     : "";
@@ -372,7 +376,7 @@ function row(it, i, kind){
     <div class="score ${scoreClass(it.score, kind)}">${it.score}</div>
     <div>
       <h3>${esc(it.title)}</h3>
-      <div class="rowmeta">${srcs}<span class="org">${esc(it.org||"")}</span>${act}</div>
+      <div class="rowmeta">${srcs}${seed}<span class="org">${esc(it.org||"")}</span>${act}</div>
       ${it.summary?`<p class="rowsum">${esc(it.summary)}</p>`:""}
       ${extra}${why}
     </div>
