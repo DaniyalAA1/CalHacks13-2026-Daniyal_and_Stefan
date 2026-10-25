@@ -17,9 +17,18 @@ import os
 import sys
 from datetime import date
 
-import oneai_rank as R
+try:
+    import oneai_rank as R
+except ModuleNotFoundError:                       # repo layout: ../engine/oneai_rank.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine"))
+    import oneai_rank as R
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_TPL_DIR = next(
+    (d for d in (os.path.join(HERE, "dashboard"), HERE, os.path.join(HERE, "..", "dashboard"))
+     if os.path.exists(os.path.join(d, "template.html"))),
+    os.path.join(HERE, "dashboard"),
+)
 
 SOURCE_META = [
     ("gmail", "Gmail"),
@@ -63,7 +72,7 @@ def main() -> int:
     ap.add_argument("--items", nargs="+", required=True)
     ap.add_argument("--profiles", nargs="+", required=True)
     ap.add_argument("--out", default="../files/oneai-dashboard.html")
-    ap.add_argument("--template-dir", default=os.path.join(HERE, "dashboard"))
+    ap.add_argument("--template-dir", default=DEFAULT_TPL_DIR)
     ap.add_argument("--template", help="path to the layout HTML (overrides --template-dir)")
     ap.add_argument("--css", help="path to the stylesheet (overrides --template-dir)")
     ap.add_argument("--today")
