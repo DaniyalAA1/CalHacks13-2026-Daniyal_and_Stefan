@@ -1,6 +1,8 @@
 
 # OneAI
 
+<img src="design/logo.svg" width="300" alt="OneAI — every scattered platform feeding one screen">
+
 **Your whole information life on one screen — ranked for you, with the next three moves and the link to make them.**
 
 Students don't have an information problem anymore. They have a *relevance* problem. Internships, tech talks, info sessions, corporate events, hackathons, research openings and recruiting mail arrive across Gmail, Slack, Outlook, Discord, LinkedIn, Handshake and GitHub — and every one of those platforms is designed to make you check it, not to tell you whether it matters to *you*.
@@ -158,6 +160,7 @@ The interface is one column, warm paper instead of dark neon, sentence case inst
 
 The palette, type scale, radii and spacing live in `design/figma-tokens.json` as W3C design tokens. Those same values are the CSS variables at the top of `dashboard/styles.css`, so the design file and the shipped UI share one source of truth rather than drifting apart.
 
+- **Logo:** `design/logo.svg` — eight platform glyphs (mail, chat, calendar, web, code, terminal, work, people) connected by thin curves into a single monitor holding the wordmark. Deliberately one monitor: the whole pitch is that scattered inputs become one screen. `design/mark.svg` is the monitor alone, used at 24px in the app header and as the favicon, where satellites would turn to mush.
 - **Figma file (Figma Make):** https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-Opportunity-Board?p=f&t=U6dMxqOOT0a012Z1-0
 - **Figma frames, components and copy deck:** `design/UI-SPEC.md` — five frames (board, handled, filtered out, persona change, mobile), component specs in pixels, and the prompt the design was generated from.
 
