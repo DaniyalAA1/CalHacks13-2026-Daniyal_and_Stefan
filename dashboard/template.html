@@ -143,19 +143,17 @@ function row(it, kind){
     const [h, ...rest] = r.split(": ");
     return `<li><b>${esc(h)}</b>${rest.length ? ": " + esc(rest.join(": ")) : ""}</li>`;
   }).join("");
-  const sc = kind === "cut" ? "bad" : scoreOf(it) >= 70 ? "" : scoreOf(it) >= 55 ? "mid" : "low";
   const shadow = kind === "cut"
     ? `<div class="m" style="margin-top:6px">would have scored <b style="font-family:var(--mono);color:var(--warn)">${it.score}</b>
         <span class="rule">${esc(it.rule)}</span> ${esc(it.reason)}</div>` : "";
   const saved = has("saved", it.id) ? `<span class="pill">saved</span>` : "";
   return `<div class="row ${has("done", it.id) ? "done" : ""}" data-id="${esc(it.id)}">
-    <div class="score ${sc}">${kind === "cut" ? it.score : scoreOf(it)}</div>
     <div>
       <a class="t" href="${esc(it.url || "#")}" ${it.url ? 'target="_blank" rel="noopener"' : ""}>${esc(it.title)}</a>
       <div class="m">${metaBits(it)}${saved}</div>
       ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
       ${shadow}
-      ${reasons ? `<details><summary>${kind === "cut" ? "why it was cut" : "why this ranks here"}</summary><ul class="why">${reasons}</ul></details>` : ""}
+      ${reasons ? `<details><summary>${kind === "cut" ? "why it was cut" : "why this ranks here"} · <span style="color:var(--ink-2)">${kind === "cut" ? it.score : scoreOf(it)}</span></summary><ul class="why">${reasons}</ul></details>` : ""}
     </div>
     <div class="acts">
       ${linkBits(it)}
