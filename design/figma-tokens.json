@@ -1,0 +1,62 @@
+{
+  "$description": "OneAI design tokens. W3C Design Tokens (DTCG) format — importable into Tokens Studio for Figma, or consumable directly by Figma Variables.",
+  "color": {
+    "paper":        { "$value": "#faf8f4", "$type": "color", "$description": "page background, warm paper" },
+    "card":         { "$value": "#ffffff", "$type": "color", "$description": "raised surface" },
+    "sunken":       { "$value": "#f4f1ea", "$type": "color", "$description": "inset blocks, details panels" },
+    "line":         { "$value": "#e7e2d8", "$type": "color", "$description": "hairline border" },
+    "lineSoft":     { "$value": "#efece4", "$type": "color", "$description": "row divider" },
+    "ink":          { "$value": "#22201c", "$type": "color", "$description": "primary text" },
+    "ink2":         { "$value": "#5c574e", "$type": "color", "$description": "secondary text" },
+    "ink3":         { "$value": "#8d867a", "$type": "color", "$description": "meta, labels" },
+    "accent":       { "$value": "#b4552f", "$type": "color", "$description": "terracotta — primary action only" },
+    "accentSoft":   { "$value": "#f6e7e0", "$type": "color", "$description": "accent chip background" },
+    "accentLine":   { "$value": "#e3cdc2", "$type": "color", "$description": "accent hover border" },
+    "sage":         { "$value": "#5f7d63", "$type": "color", "$description": "positive, live connector" },
+    "sageSoft":     { "$value": "#e8efe6", "$type": "color", "$description": "positive chip" },
+    "amber":        { "$value": "#a97a1f", "$type": "color", "$description": "time pressure, seed data" },
+    "amberSoft":    { "$value": "#f8efd9", "$type": "color", "$description": "amber chip" },
+    "rose":         { "$value": "#a34b4b", "$type": "color", "$description": "filtered out" },
+    "roseSoft":     { "$value": "#f7e7e7", "$type": "color", "$description": "rose chip" }
+  },
+  "font": {
+    "family": { "$value": "system-ui, -apple-system, Segoe UI, Inter, sans-serif", "$type": "fontFamily" },
+    "size": {
+      "h1":     { "$value": "15.5px", "$type": "fontSize", "$description": "item titles" },
+      "body":   { "$value": "13.5px", "$type": "fontSize", "$description": "summaries" },
+      "small":  { "$value": "12.5px", "$type": "fontSize", "$description": "meta, chips" },
+      "label":  { "$value": "13px",   "$type": "fontSize", "$description": "section headings, tabs" }
+    },
+    "weight": {
+      "regular": { "$value": "400", "$type": "fontWeight" },
+      "medium":  { "$value": "550", "$type": "fontWeight" },
+      "semibold":{ "$value": "600", "$type": "fontWeight" }
+    },
+    "lineHeight": {
+      "title": { "$value": "1.42", "$type": "lineHeight" },
+      "body":  { "$value": "1.6",  "$type": "lineHeight" }
+    }
+  },
+  "space": {
+    "xs": { "$value": "4px",  "$type": "dimension" },
+    "sm": { "$value": "8px",  "$type": "dimension" },
+    "md": { "$value": "16px", "$type": "dimension" },
+    "lg": { "$value": "24px", "$type": "dimension" },
+    "xl": { "$value": "32px", "$type": "dimension" }
+  },
+  "radius": {
+    "card": { "$value": "16px", "$type": "borderRadius" },
+    "chip": { "$value": "999px", "$type": "borderRadius" },
+    "inset":{ "$value": "10px", "$type": "borderRadius" }
+  },
+  "size": {
+    "contentMaxWidth": { "$value": "840px", "$type": "dimension" },
+    "headerHeight":    { "$value": "60px",  "$type": "dimension" }
+  },
+  "border": {
+    "hairline": { "$value": "1px solid {color.line}", "$type": "border" }
+  },
+  "shadow": {
+    "hover": { "$value": "0 2px 10px rgba(34,32,28,0.05)", "$type": "boxShadow" }
+  }
+}
