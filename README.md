@@ -15,6 +15,7 @@ OneAI reads all of it, throws away what you can't act on, merges the same event 
 | **Agent run share link** | https://agent.creao.ai/share/754261b437da072d9a5fd144ffd56912 |
 | **Repository** | https://github.com/DaniyalAA1/CalHacks13-2026-Daniyal_and_Stefan |
 | **Demo dashboard** | `demo/oneai-dashboard-demo.html` — a seed-data render you can open without anyone's inbox |
+| **Figma design** | https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-Opportunity-Board?p=f&t=U6dMxqOOT0a012Z1-0 (Figma Make) |
 
 ## The problem, measured
 
@@ -151,12 +152,22 @@ demo/                  rendered seed dashboard (no personal inbox content)
 run.sh                 reproduce everything in one command
 ```
 
+## Design
+
+The interface is one column, warm paper instead of dark neon, sentence case instead of shouting, and exactly one accent colour used only for actions. That was a deliberate second pass — the first version looked like every generated dashboard this year.
+
+The palette, type scale, radii and spacing live in `design/figma-tokens.json` as W3C design tokens. Those same values are the CSS variables at the top of `dashboard/styles.css`, so the design file and the shipped UI share one source of truth rather than drifting apart.
+
+- **Figma file (Figma Make):** https://www.figma.com/make/blXMgN7puiIppjvaYbwuKW/OneAI-Opportunity-Board?p=f&t=U6dMxqOOT0a012Z1-0
+- **Figma frames, components and copy deck:** `design/UI-SPEC.md` — five frames (board, handled, filtered out, persona change, mobile), component specs in pixels, and the prompt the design was generated from.
+
 ## Tracks submitted
 
 - **Creao AI — Best AI-First Disruptor.** The agent performs the core relevance work; the product is unbuildable without it.
 - **Microsoft — Built for the Real World.** Not a demo concept: it ran on a real 26k-message inbox and found a real NVIDIA application that needed follow-up.
 - **Cal Hacks — Best People-First Social Impact.** Attention is the resource being spent. The dashboard is ranked, finite, and declares what it hid, rather than infinite and designed to keep you scrolling.
 - **MLH — Commit Fellowship.** A tool every student needs, built by two people with an agent stack.
+- **Figma — Best Figma Workflow Hack / Most Creative.** The UI was designed in Figma Make from a written spec, and the palette and type scale ship as design tokens (`design/figma-tokens.json`) consumed directly by the CSS. Design tokens → Figma → code, not a mockup sitting next to an unrelated app.
 
 ## What's next
 
